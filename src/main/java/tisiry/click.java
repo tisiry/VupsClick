@@ -59,6 +59,7 @@ public class click implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (!active || targetKey == null || client.player == null || client.screen != null) return;
+            if (targetKey == client.options.keyAttack && client.player.isUsingItem()) return;
 
             tickCounter++;
             if (tickCounter >= delay) {
@@ -99,4 +100,3 @@ public class click implements ClientModInitializer {
         return null;
     }
 }
-
