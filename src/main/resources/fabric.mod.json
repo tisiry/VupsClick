@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "vupsclick",
-  "version": "1.0.0",
+  "version": "${version}",
   "name": "VupsClick",
   "description": "\nAutoclicker calculates time in ticks per second (20 ticks)\n/click attack (time)\n/click use (time)\n/click off (time)\n/click custom (name of what needs to be bound) (time)",
 
@@ -13,7 +13,7 @@
 
   "license": "MIT",
   "icon": "assets/vupsclick/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "client": [
       "tisiry.click"
@@ -24,11 +24,9 @@
     "vupsclick.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18.4",
-    "minecraft": "~26.1",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
   }
 }
-
-

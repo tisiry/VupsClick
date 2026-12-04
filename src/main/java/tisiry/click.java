@@ -58,7 +58,7 @@ public class click implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (!active || targetKey == null || client.player == null || client.screen != null) return;
+            if (!active || targetKey == null || client.player == null || client.gui.screen() != null) return;
             if (targetKey == client.options.keyAttack && client.player.isUsingItem()) return;
 
             tickCounter++;
@@ -69,9 +69,7 @@ public class click implements ClientModInitializer {
                 } else if (targetKey == client.options.keyUse) {
                     accessor.invokeDoItemUse();
                 } else {
-                    targetKey.setDown(true);
-                    KeyMapping.click(targetKey.getDefaultKey());
-                    targetKey.setDown(false);
+                    KeyMapping.click(((tisiry.mixin.KeyMappingAccessor) targetKey).vupsclick$getKey());
                 }
                 tickCounter = 0;
             }
