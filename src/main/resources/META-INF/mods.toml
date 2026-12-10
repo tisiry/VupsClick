@@ -10,9 +10,6 @@ authors="${mod_authors}"
 logoFile="assets/vupsclick/icon.png"
 description='''VupsClick client autoclicker. Delays are measured in game ticks.'''
 
-[[mixins]]
-config="vupsclick.mixins.json"
-
 [[dependencies.${mod_id}]]
 modId="forge"
 mandatory=true

@@ -15,6 +15,13 @@ minecraft {
     runs {
         configureEach {
             workingDir.convention layout.projectDirectory.dir('run')
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+            args '--mixin.config', "${mod_id}.mixins.json"
+            environment 'MOD_CLASSES', '{source_roots}'
         }
         register('client') {
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
@@ -58,5 +65,11 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties(properties)
     filesMatching('META-INF/mods.toml') {
         expand(properties)
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes('MixinConfigs': "${mod_id}.mixins.json")
     }
 }
