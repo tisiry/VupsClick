@@ -3,7 +3,6 @@ plugins {
     id 'idea'
     id 'eclipse'
     id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
-    id 'net.minecraftforge.renamer' version '1.1.8'
 }
 
 version = mod_version
@@ -11,16 +10,6 @@ group = mod_group_id
 base.archivesName = mod_id
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-
-renamer.enableMixinRefmaps {
-    config "${mod_id}.mixins.json"
-    refMap = "${mod_id}.refmap.json"
-}
-
-renamer.classes(tasks.named('jar', Jar)) {
-    archiveClassifier = 'srg'
-    mappings renamer.mixin.generatedMappings
-}
 
 minecraft {
     runs {
@@ -53,8 +42,6 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 25
 }
-
-renamer.mappings(minecraft.dependency.toSrg)
 
 tasks.named('processResources', ProcessResources).configure {
     def properties = [
