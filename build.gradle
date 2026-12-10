@@ -25,6 +25,7 @@ minecraft {
         }
         register('client') {
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'production', 'true'
         }
     }
 }
