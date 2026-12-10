@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "tisiry.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "vupsclick.refmap.json",
+  "client": [
+    "MinecraftClientMixin",
+    "KeyMappingAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
