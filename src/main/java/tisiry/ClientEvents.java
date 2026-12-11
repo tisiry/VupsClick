@@ -68,7 +68,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
-        if (!active || targetKey == null || client.player == null || client.gui.screen() != null) {
+        if (!active || targetKey == null || client.player == null || client.screen != null) {
             return;
         }
         if (targetKey == client.options.keyAttack && client.player.isUsingItem()) {
