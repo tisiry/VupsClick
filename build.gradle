@@ -9,7 +9,7 @@ version = mod_version
 group = mod_group_id
 base.archivesName = mod_id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
     runs {
@@ -39,7 +39,7 @@ repositories {
 
 dependencies {
     def forgeDependency = minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}") {
-        mavenizerArguments.addAll(['--decompile-memory', '3G'])
+        mavenizerArguments.addAll(['--decompile-memory', '4G'])
     }
     implementation forgeDependency
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
@@ -48,7 +48,7 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 25
+    options.release = 21
 }
 
 tasks.named('processResources', ProcessResources).configure {
